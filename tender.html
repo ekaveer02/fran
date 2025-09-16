@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tender Quotation Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+    }
+
+    .header {
+      background-color: #007bff;
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .container {
+      background-color: white;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-group {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-group button {
+      margin: 0 10px;
+      padding: 10px 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    h3 {
+      margin-top: 30px;
+    }
+
+    input[type="text"], input[type="number"], input[type="file"] {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    button.submit, button.place-bid {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .bidder-list, .shortlist {
+      background: #f8f8f8;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .bidder-item {
+      margin-bottom: 10px;
+    }
+
+    .shortlist-btn, .final-btn {
+      margin-left: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div class="header">
+    <h2>Tender Quotation Portal</h2>
+    <p>Post your quotation or participate in live bidding.</p>
+  </div>
+
+  <div class="container">
+    <div class="btn-group">
+      <button onclick="selectCategory('Retail')">Retail</button>
+      <button onclick="selectCategory('Health')">Health</button>
+      <button onclick="selectCategory('Personal Care')">Personal Care</button>
+      <button onclick="selectCategory('Food')">Food</button>
+    </div>
+
+    <h3 id="categoryTitle">Retail Quotation Form</h3>
+
+    <form action="submit_qua.php" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+      <input type="hidden" id="categoryInput" name="category" value="Retail">
+
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" id="categoryID" name="categoryID" placeholder="Enter ID">
+      </div>
+      <div class="form-group">
+        <label>Upload Quotation (PDF only)</label><br>
+        <input type="file" name="quotation" accept=".pdf" required>
+      </div>
+      <button class="submit" type="submit">Submit Quotation</button>
+    </form>
+
+    <hr>
+
+    <h3>Live Bidding</h3>
+    <p>Current Highest Bid: ₹<span id="highestBid">0</span></p>
+    <input type="text" id="bidderName" placeholder="Enter Your Name">
+    <input type="number" id="bidAmount" placeholder="Enter Your Bid Amount">
+    <button class="place-bid" onclick="placeBid()">Place Bid</button>
+
+    <div class="bidder-list" id="bidderList">
+      <h4>Bidders:</h4>
+    </div>
+
+    <div class="shortlist" id="shortlistBox">
+      <h4>Shortlisted Candidates:</h4>
+    </div>
+    <button class="final-btn" onclick="finalizeWinner()">Finalize Winner</button>
+  </div>
+
+  <script>
+    let highestBid = 0;
+    let bidders = [];
+    let shortlisted = [];
+
+    function selectCategory(name) {
+      document.getElementById('categoryTitle').innerText = name + " Quotation Form";
+      document.getElementById('categoryInput').value = name;
+
+      highestBid = 0;
+      bidders = [];
+      shortlisted = [];
+      document.getElementById('highestBid').innerText = "0";
+      document.getElementById('bidderList').innerHTML = "<h4>Bidders:</h4>";
+      document.getElementById('shortlistBox').innerHTML = "<h4>Shortlisted Candidates:</h4>";
+    }
+
+    function placeBid() {
+      const name = document.getElementById('bidderName').value.trim();
+      const bid = parseInt(document.getElementById('bidAmount').value);
+
+      if (!name || isNaN(bid)) {
+        alert("Please enter valid name and bid amount.");
+        return;
+      }
+
+      if (bid <= highestBid) {
+        alert("Your bid must be higher than the current highest bid.");
+        return;
+      }
+
+      highestBid = bid;
+      document.getElementById('highestBid').innerText = highestBid;
+
+      bidders.push({ name, bid });
+      renderBidders();
+    }
+
+    function renderBidders() {
+      const bidderList = document.getElementById('bidderList');
+      bidderList.innerHTML = "<h4>Bidders:</h4>";
+      bidders.forEach((b) => {
+        const div = document.createElement("div");
+        div.className = "bidder-item";
+        div.innerHTML = `${b.name} bid ₹${b.bid} 
+          <button class="shortlist-btn" onclick="shortlist('${b.name}')">Shortlist</button>`;
+        bidderList.appendChild(div);
+      });
+    }
+
+    function shortlist(name) {
+      if (!shortlisted.includes(name)) {
+        shortlisted.push(name);
+        renderShortlist();
+      }
+    }
+
+    function renderShortlist() {
+      const shortlistBox = document.getElementById('shortlistBox');
+      shortlistBox.innerHTML = "<h4>Shortlisted Candidates:</h4>";
+      shortlisted.forEach(name => {
+        const div = document.createElement("div");
+        div.textContent = name;
+        shortlistBox.appendChild(div);
+      });
+    }
+
+    function finalizeWinner() {
+      if (shortlisted.length === 0) {
+        alert("No candidates shortlisted!");
+        return;
+      }
+
+      const winner = shortlisted.reduce((a, b) => {
+        const aBid = bidders.find(x => x.name === a)?.bid || 0;
+        const bBid = bidders.find(x => x.name === b)?.bid || 0;
+        return aBid > bBid ? a : b;
+      });
+
+      alert(`🏆 Final Winner: ${winner}`);
+    }
+
+    function validateForm() {
+      const id = document.getElementById("categoryID").value;
+      const file = document.querySelector('input[type="file"]').value;
+      if (!id || !file) {
+        alert("Please fill all fields and upload a file.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>

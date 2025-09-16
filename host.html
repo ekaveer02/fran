@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franchise Host Submission</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="host.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <img src="img/icons8-franchise-48.png" alt="">
+            <a class="navbar-brand" href="#">Franchise Tender Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="host.html">Franchise Host</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Tender</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="opp.html">Franchise Opportunities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="data.html">DATA</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="adminlogin.html">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Submit Your Franchise Details</h2>
+
+            <!-- ✅ Add action to submit to fran.php -->
+            <form id="franchiseForm" action="fran.php" method="POST" class="p-4 bg-light rounded shadow">
+
+                <!-- Business Name -->
+                <div class="mb-3">
+                    <label for="businessName" class="form-label">Business Name</label>
+                    <input type="text" class="form-control" name="businessName" id="businessName" placeholder="Enter your business name" required>
+                </div>
+
+                <!-- Owner Name -->
+                <div class="mb-3">
+                    <label for="ownerName" class="form-label">Owner Name</label>
+                    <input type="text" class="form-control" name="ownerName" id="ownerName" placeholder="Enter owner's name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="mb-3">
+                    <label for="phoneNumber" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" name="phoneNumber" id="phoneNumber" placeholder="Enter your phone number" required>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" class="form-control" name="location" id="location" placeholder="Enter your location" required>
+                </div>
+
+                <!-- Business Description -->
+                <div class="mb-3">
+                    <label for="businessDescription" class="form-label">Business Description</label>
+                    <textarea class="form-control" name="businessDescription" id="businessDescription" rows="3" placeholder="Write a brief description of your business" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-control" name="category" id="category" required>
+                      <option value="">-- Select Category --</option>
+                      <option value="Food and Beverage">Food and Beverage</option>
+                      <option value="Retail">Retail</option>
+                      <option value="Personal Care">Personal Care</option>
+                      <option value="Medical">Medical</option>
+                    </select>
+                  </div>
+
+                <!-- Investment Required -->
+                <div class="mb-3">
+                    <label for="investment" class="form-label">Investment Required</label>
+                    <input type="text" class="form-control" name="investment" id="investment" placeholder="Enter investment amount" required>
+                </div>
+
+                <!-- Google Review Link -->
+                <div class="mb-3">
+                    <label for="googleReview" class="form-label">Google Review Link</label>
+                    <input type="url" class="form-control" name="googleReview" id="googleReview" placeholder="Enter Google review link">
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-5">Submit</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-3 text-center">
+        <div class="container">
+            <p>&copy; 2024 Franchise Host | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

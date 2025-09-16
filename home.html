@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franchise Tender Home</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .marquee-container {
+      background-color: #003366;
+      color: white;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .marquee {
+      display: inline-block;
+      animation: scroll 20s linear infinite;
+    }
+
+    .tender {
+      display: inline-block;
+      margin: 0 50px;
+    }
+
+    .tender h3,
+    .tender p {
+      margin: 0;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #007bff;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* Form Styling */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Marquee Animation */
+    @keyframes scroll {
+      0% {
+        transform: translateX(100%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header>
+    <h1>Welcome to Franchise Tender</h1>
+    <p>Connecting businesses with franchise opportunities through tenders</p>
+  </header>
+
+  <!-- Marquee Tenders -->
+  <div class="marquee-container">
+    <div class="marquee">
+      <div class="tender">
+        <h3>ABC Food Services</h3>
+        <p>Opening: 27 Dec 2024 | Closing: 30 Dec 2024</p>
+      </div>
+      <div class="tender">
+        <h3>XYZ Construction Ltd.</h3>
+        <p>Opening: 26 Dec 2024 | Closing: 28 Dec 2024</p>
+      </div>
+      <div class="tender">
+        <h3>PQR Rental Spaces</h3>
+        <p>Opening: 27 Dec 2024 | Closing: 31 Dec 2024</p>
+      </div>
+      <div class="tender">
+        <h3>DEF Retail Solutions</h3>
+        <p>Opening: 25 Dec 2024 | Closing: 29 Dec 2024</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Franchise Seeker Signup Form -->
+  <div class="container">
+    <h2>Franchise Seeker Signup</h2>
+    <p>Fill in your details to sign up as a franchise seeker and start exploring franchise opportunities.</p>
+    <form action="seeker .php" method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+      <label for="business">Type of Business Interested In</label>
+      <select id="business" name="business" required>
+        <option value="">Select a business type</option>
+        <option value="Food">Food</option>
+        <option value="Retail">Retail</option>
+        <option value="Health">Health</option>
+        <option value="Salon">Salon</option>
+      </select>
+
+      <label for="info">Additional Information</label>
+      <textarea id="info" name="info" placeholder="Share more about your requirements" rows="4"></textarea>
+
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Franchise Tender. All rights reserved.</p>
+  </footer>
+</body>
+
+</html>

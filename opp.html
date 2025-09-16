@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Franchise Opportunities</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .search-bar input {
+      padding: 10px 16px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar button {
+      padding: 10px 16px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .section {
+      padding: 60px 40px;
+    }
+
+    .section h2 {
+      margin-bottom: 40px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .card-row {
+      display: flex;
+      flex-wrap: nowrap; /* Force all cards in a single row */
+      overflow-x: auto;   /* Add horizontal scroll on small screens */
+      gap: 40px;
+      padding-bottom: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 14px;
+      padding: 30px;
+      width: 340px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      flex: 0 0 auto; /* Prevent shrinking */
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-top: 0;
+    }
+
+    .card p {
+      margin: 10px 0;
+      font-size: 17px;
+    }
+
+    .card a button {
+      margin-top: 14px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Hide scrollbar for cleaner look */
+    .card-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-row {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;     /* Firefox */
+    }
+  </style>
+</head>
+<body>
+  
+
+  <nav>
+    <h2>Franchise Opportunities</h2>
+    <div class="search-bar">
+      <input type="text" placeholder="Search">
+      <button>Search</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Find Your Perfect Franchise</h1>
+    <p>Discover opportunities in every industry.</p>
+  </div>
+
+  
+  <div class="section">
+    <h2>Featured Franchises of Food and Beverage</h2>
+    <div class="card-row">
+      <div class="card">
+        <h3>A2B</h3>
+        <p>Starting from 34 Lakhs</p>
+        <p>ROI: 17 months</p>
+        <a href="a2b.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Tea Boy</h3>
+        <p>Starting from 3 Lakhs</p>
+        <p>ROI: 8 months</p>
+        <a href="tea.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Malaysian Parotta</h3>
+        <p>Starting from 10 Lakhs</p>
+        <p>ROI: 12 months</p>
+        <a href="malayasian.html"><button>View More</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retail Section -->
+  <div class="section">
+    <h2>Featured Franchises of Retail</h2>
+    <div class="card-row">
+      <div class="card">
+        <h3>Reliance Retail</h3>
+        <p>Starting from 34 Lakhs</p>
+        <p>ROI: 24 months</p>
+        <a href="reliance.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>D Mart</h3>
+        <p>Starting from 90 Lakhs</p>
+        <p>ROI: 56 months</p>
+        <a href="d.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Green Fresh</h3>
+        <p>Starting from 10 Lakhs</p>
+        <p>ROI: 12 months</p>
+        <a href="green.html"><button>View More</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal Care Section -->
+  <div class="section">
+    <h2>Featured Franchises of Personal Care</h2>
+    <div class="card-row">
+      <div class="card">
+        <h3>Naturals Salon</h3>
+        <p>Starting from 15 Lakhs</p>
+        <p>ROI: 18 months</p>
+        <a href="naturals.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Vantha</h3>
+        <p>Starting from 25 Lakhs</p>
+        <p>ROI: 20 months</p>
+        <a href="view.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Scissors</h3>
+        <p>Starting from 12 Lakhs</p>
+        <p>ROI: 16 months</p>
+        <a href="scissors.html"><button>View More</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Section -->
+  <div class="section">
+    <h2>Featured Franchises of Medical</h2>
+    <div class="card-row">
+      <div class="card">
+        <h3>Apollo</h3>
+        <p>Starting from 20 Lakhs</p>
+        <p>ROI: 22 months</p>
+        <a href="apollo.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>Malar</h3>
+        <p>Starting from 18 Lakhs</p>
+        <p>ROI: 20 months</p>
+        <a href="malar.html"><button>View More</button></a>
+      </div>
+      <div class="card">
+        <h3>SRM</h3>
+        <p>Starting from 22 Lakhs</p>
+        <p>ROI: 24 months</p>
+        <a href="srm.html"><button>View More</button></a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
